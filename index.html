@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Crackathon · Final Round | MindHack</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Fira+Code&display=swap"
+        rel="stylesheet">
+
+    <style>
+      /* ===== POPUP TOAST ===== */
+.toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #111827;
+    color: #f9fafb;
+    padding: 14px 18px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    font-size: 0.85rem;
+    opacity: 0;
+    transform: translateY(-20px);
+    animation: toastIn 0.4s ease forwards;
+    z-index: 9999;
+}
+
+@keyframes toastIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes toastOut {
+    to {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+}
+
+/* ===== SUCCESS MODAL ===== */
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(17,24,39,0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9998;
+}
+
+.modal {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    max-width: 420px;
+    animation: pop 0.5s ease;
+}
+
+@keyframes pop {
+    0% { transform: scale(0.7); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.modal h3 {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+        :root {
+            --bg: #f5f7fa;
+            --card: #ffffff;
+            --primary: #2563eb;
+            --accent: #22c55e;
+            --danger: #ef4444;
+            --muted: #6b7280;
+            --border: #e5e7eb;
+            --code-bg: #f9fafb;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Fira Code', monospace;
+            background: var(--bg);
+            color: #111827;
+            min-height: 100vh;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px 30px;
+        }
+
+        header h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            letter-spacing: 3px;
+            color: var(--primary);
+        }
+
+        header p {
+            margin-top: 10px;
+            color: var(--muted);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            padding: 30px 20px 80px;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 36px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+        }
+
+        .card h2 {
+            color: var(--primary);
+            margin-bottom: 18px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .clue {
+            line-height: 1.75;
+            color: #1f2937;
+        }
+
+
+        .terminal {
+            background: var(--code-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 22px;
+        }
+
+        .terminal label {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--muted);
+        }
+
+        .input-row {
+            position: relative;
+        }
+
+        .terminal input {
+            width: 100%;
+            padding: 14px 46px 14px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: white;
+            font-family: 'Fira Code', monospace;
+            outline: none;
+        }
+
+        .terminal input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+        }
+
+        .reveal-toggle {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 16px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 10px 22px;
+            border-radius: 999px;
+            border: none;
+            cursor: pointer;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 1px;
+            transition: transform 0.15s ease;
+        }
+
+        .decode-btn {
+            background: var(--primary);
+            color: white;
+        }
+
+        .ghost-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--primary);
+        }
+
+        button:hover {
+            transform: translateY(-1px);
+        }
+
+        .result {
+            margin-top: 18px;
+            min-height: 1.6em;
+            font-size: 0.95rem;
+            white-space: pre-wrap;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>CRACKATHON · FINAL ROUND</h1>
+        <p>MindHack · Decode · Observe · Still</p>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <h2>🧠 The Mental Password</h2>
+            <p class="clue">
+                You are not solving a puzzle.<br>
+                You are observing yourself solving it.<br><br>
+
+                The moment you try to capture me, I change.<br>
+                The moment you relax, I settle.<br><br>
+
+                I am not knowledge.<br>
+                I am not information.<br>
+                I am what remains before both.<br><br>
+
+                Machines cannot hold me.<br>
+                Search engines cannot index me.<br>
+                Language can only point at me — never touch me.<br><br>
+
+                I exist between two thoughts.<br>
+                Miss me, and the loop continues.<br>
+                Notice me, and the loop breaks.<br><br>
+
+                The lock does not want effort.<br>
+                The lock wants stillness.
+            </p>
+        </section>
+
+        <section class="card">
+            <h2>💻 Secure Terminal</h2>
+            <div class="terminal">
+                <label>&gt; Enter Decoded Password</label>
+
+                <div class="input-row">
+                    <input id="password" type="password" placeholder="be still..." autocomplete="off">
+                    <button class="reveal-toggle" id="reveal">👁️</button>
+                </div>
+
+                <div class="actions">
+                    <button class="decode-btn" id="decode">DECODE</button>
+                    <button class="ghost-btn" id="hint">HINT</button>
+                    <button class="ghost-btn" id="meditate">MEDITATE</button>
+                </div>
+
+                <div class="result" id="result"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        © Crackathon Final Round · Designed for Thinkers
+    </footer>
+
+    <script>
+        const key = ["p", "a", "u", "s", "e"].join("");
+
+        const input = document.getElementById("password");
+        const result = document.getElementById("result");
+
+        let attempts = 0;
+
+        const funnyInsights = [
+            "Debugging mind… too many thoughts detected.",
+            "CPU overload. Try idling for a second.",
+            "This isn’t brute force. It’s gentle force 🙂",
+            "Your brain is compiling. Please wait…",
+            "Overthinking detected. Reduce thoughts per second.",
+            "Nice try. Now do less.",
+            "Almost there. Stop trying so hard."
+        ];
+
+        document.getElementById("decode").onclick = () => {
+    const val = input.value.trim().toLowerCase();
+    attempts++;
+
+    if (!val) {
+        result.style.color = "#ef4444";
+        result.textContent = "Empty input. Silence still needs intention.";
+        return;
+    }
+    if (val !== key) {
+        const insult = subtleInsults[Math.floor(Math.random() * subtleInsults.length)];
+        showToast(insult);
+    }
+
+    fakeDiveAnimation(() => {
+        if (val === key) {
+            result.style.color = "#22c55e";
+            result.textContent =
+                "✔ CONGRATULATIONS!\nYou cracked the Crackathon.\nWell played.";
+            input.blur();
+            showSuccessModal();
+        } else {
+            const msg = funnyInsights[Math.floor(Math.random() * funnyInsights.length)];
+            result.style.color = "#ef4444";
+            result.textContent = `✖ Attempt ${attempts}\n${msg}`;
+        }
+    });
+};
+
+
+        document.getElementById("reveal").onclick = () => {
+            input.type = input.type === "password" ? "text" : "password";
+        };
+
+        document.getElementById("hint").onclick = () => {
+            result.style.color = "#2563eb";
+            result.textContent =
+                "Hint:\nThe answer is not linguistic.\nIf you try to name it, you’ve already missed it.\nObservation changes the outcome.";
+        };
+
+        document.getElementById("meditate").onclick = () => {
+            const msgs = ["Inhale…", "Hold…", "Exhale…", "Stay here."];
+            let i = 0;
+            const iv = setInterval(() => {
+                result.style.color = "#2563eb";
+                result.textContent = msgs[i++ % msgs.length];
+                if (i > 7) clearInterval(iv);
+            }, 700);
+        };
+
+        input.addEventListener("keydown", e => {
+            if (e.key === "Enter") document.getElementById("decode").click();
+        });
+        const subtleInsults = [
+    "Bold move. Not the right one though.",
+    "That answer had confidence. Sadly misplaced.",
+    "You pressed enter like it owed you money.",
+    "Impressive enthusiasm. Wrong direction.",
+    "Your brain zigged when it should’ve zagged.",
+    "That was… creative. Try again.",
+    "Close. Emotionally, not logically."
+];
+
+function showToast(message) {
+    const toast = document.createElement("div");
+    toast.className = "toast";
+    toast.textContent = message;
+    document.body.appendChild(toast);
+
+    setTimeout(() => {
+        toast.style.animation = "toastOut 0.4s ease forwards";
+        setTimeout(() => toast.remove(), 400);
+    }, 1800);
+}
+
+function showSuccessModal() {
+    const overlay = document.createElement("div");
+    overlay.className = "overlay";
+    overlay.innerHTML = `
+        <div class="modal">
+            <h3>🏆 CONGRATULATIONS</h3>
+            <p>You cracked the Crackathon.</p>
+            <p><strong>This wasn’t luck.</strong></p>
+            <p>Well played.</p>
+        </div>
+    `;
+    overlay.onclick = () => overlay.remove();
+    document.body.appendChild(overlay);
+}
+
+function fakeDiveAnimation(callback) {
+    const lines = [
+        "Entering cognitive layer…",
+        "Reducing thought noise…",
+        "Observing observer…",
+        "Unlocking stillness…"
+    ];
+
+    let i = 0;
+    result.style.color = "#2563eb";
+    const iv = setInterval(() => {
+        result.textContent = lines[i++];
+        if (i === lines.length) {
+            clearInterval(iv);
+            setTimeout(callback, 400);
+        }
+    }, 500);
+}
+
+    </script>
+</body>
+
+</html>
